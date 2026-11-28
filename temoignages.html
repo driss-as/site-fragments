@@ -109,13 +109,14 @@
     .temoignage-media { margin-top: auto; }
     .temoignage-media video { aspect-ratio: 9 / 16; object-fit: contain; background: #000000; }
     .temoignage-media iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
-    .projets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .projets-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .projet-card { min-width: 0; }
     .projet-card .temoignage-projet-header { align-items: center; }
     .projet-card .temoignage-projet-header .projet-auteur { flex-basis: calc(100% - 56px); margin: 0 0 0 54px; }
     .projet-card .temoignage-liens.compact { margin-left: 0; width: 100%; }
     .projet-card .temoignage-projet-nom { font-size: 18px; }
     @media (max-width: 900px) {
+      .projets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .temoignages-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 600px) {
