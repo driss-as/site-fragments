@@ -141,6 +141,15 @@
     @media (max-width: 600px) {
       .temoignages-carousel .temoignage-row { flex-basis: 100%; }
     }
+    .applications-carousel .projets-grid { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.3) transparent; padding-bottom: 14px; }
+    .applications-carousel .projet-card { flex: 0 0 calc((100% - 40px) / 3); box-sizing: border-box; scroll-snap-align: start; }
+    .applications-carousel .projets-grid:focus-visible { outline: 2px solid #e607ff; outline-offset: 4px; }
+    @media (max-width: 900px) {
+      .applications-carousel .projet-card { flex-basis: calc((100% - 20px) / 2); }
+    }
+    @media (max-width: 600px) {
+      .applications-carousel .projet-card { flex-basis: 100%; }
+    }
   </style>
 
   <h2 class="temoignages-titre">Ils racontent leur expérience</h2>
@@ -294,7 +303,13 @@
   </section>
 
   <h2 class="temoignages-titre applications-titre">Les applications de mes clients</h2>
-  <div class="projets-grid">
+  <section class="applications-carousel" aria-label="Les applications de mes clients" aria-roledescription="carrousel">
+    <div class="temoignages-carousel-nav">
+      <button type="button" aria-label="Applications précédentes" onclick="const track = this.closest('.applications-carousel').querySelector('.projets-grid'); track.scrollBy({left: -(track.clientWidth + 20), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});">&#8592;</button>
+      <button type="button" aria-label="Applications suivantes" onclick="const track = this.closest('.applications-carousel').querySelector('.projets-grid'); track.scrollBy({left: track.clientWidth + 20, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});">&#8594;</button>
+    </div>
+    <div class="projets-grid" tabindex="0" aria-label="Faites défiler pour découvrir les applications">
+
 
     <!-- MuscleFlow -->
     <div class="projet-card">
@@ -609,5 +624,6 @@
 
     <!-- AJOUTER LES PROCHAINS PROJETS ICI -->
 
-  </div>
+    </div>
+  </section>
 </div>
