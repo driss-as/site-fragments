@@ -1,0 +1,538 @@
+<div style="font-family: sans-serif; max-width: 1100px; margin: 0 auto;">
+
+  <!-- Citations et notes à ajouter au fur et à mesure : remplacer le texte "Citation à ajouter" par la vraie citation et retirer la classe "is-placeholder" du blockquote ; pour la note, ajouter la classe "filled" aux N premiers <span class="star"> de chaque .temoignage-stars. -->
+
+  <style>
+    .temoignages-list { display: flex; flex-direction: column; gap: 56px; margin-bottom: 40px; }
+
+    .temoignage-row { display: flex; flex-wrap: wrap; gap: 40px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.35); }
+    .temoignage-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .temoignage-identity { width: 320px; flex-shrink: 0; display: flex; flex-direction: column; gap: 16px; }
+    .temoignage-header { display: flex; align-items: center; gap: 18px; }
+    .temoignage-icon { width: 76px; height: 76px; border-radius: 16px; overflow: hidden; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.15); }
+    .temoignage-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .temoignage-icon.placeholder { display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.4); font-weight: 700; font-size: 20px; }
+    .temoignage-icon-group { position: relative; width: 94px; height: 76px; flex-shrink: 0; }
+    .temoignage-icon-group .temoignage-icon { position: absolute; top: 0; width: 62px; height: 62px; border-radius: 14px; border: 3px solid #000000; }
+    .temoignage-icon-group .temoignage-icon:first-child { left: 0; z-index: 2; }
+    .temoignage-icon-group .temoignage-icon:last-child { left: 32px; top: 14px; z-index: 1; }
+    .temoignage-nom-row { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+    .temoignage-nom { font-size: 21px; font-weight: 600; color: #ffffff; margin: 0; }
+    .temoignage-stars { display: inline-flex; align-items: center; gap: 1px; font-size: 13px; letter-spacing: 1px; line-height: 1; }
+    .temoignage-stars .star { color: rgba(255,255,255,0.2); }
+    .temoignage-stars .star.filled { color: #ffb734; }
+    .temoignage-quote { position: relative; margin: 0; padding: 4px 4px 4px 26px; border-left: none; font-size: 14px; font-style: italic; color: rgba(255,255,255,0.6); line-height: 1.55; background: none; }
+    .temoignage-quote::before { content: "\201C"; position: absolute; left: 0; top: -2px; font-size: 24px; line-height: 1; font-style: normal; font-family: Georgia, "Times New Roman", serif; color: rgba(255,255,255,0.15); }
+    .quote-highlight { display: inline-block; background: #e607ff; color: #ffffff; padding: 2px 6px 1px; border-radius: 9px 3px 10px 2px / 4px 9px 3px 11px; transform: rotate(-0.5deg); }
+    .temoignage-quote.is-placeholder { border-left-style: dashed; color: rgba(255,255,255,0.35); }
+    .temoignage-quote.is-placeholder::before { color: rgba(255,255,255,0.12); }
+    .temoignage-bio { margin: 0; font-size: 12.5px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+    .temoignage-projets { flex: 1; min-width: 280px; display: flex; flex-wrap: wrap; gap: 28px; }
+    .temoignage-projet { flex: 1 1 260px; max-width: 340px; display: flex; flex-direction: column; gap: 12px; }
+    .temoignage-projet:only-child { max-width: 560px; }
+    .temoignage-projet:only-child .temoignage-thumbs { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .temoignage-projet:only-child .temoignage-thumbs img { border-radius: 12px; }
+    .temoignage-projet-nom { font-size: 15px; font-weight: 600; color: #ffffff; margin: 0; }
+    .temoignage-projet-desc { font-size: 13px; color: rgba(255,255,255,0.6); margin: 0; line-height: 1.6; }
+    .temoignage-projet-desc:empty { display: none; }
+    .temoignage-projet-meta { display: flex; flex-direction: column; gap: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .temoignage-projet-meta .meta-time { color: #ffffff; font-weight: 700; font-size: 16px; }
+    .temoignage-projet-meta .meta-stack { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 14px; }
+    .temoignage-projet-meta .stack-item { display: inline-flex; align-items: center; gap: 7px; color: rgba(255,255,255,0.75); font-size: 13.5px; font-weight: 500; }
+    .temoignage-projet-meta .stack-item img { width: 18px; height: 18px; display: block; }
+    .meta-highlight { display: flex; align-items: flex-start; gap: 9px; background: rgba(124,58,237,0.14); border: 1px solid rgba(124,58,237,0.4); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.5; }
+    .meta-highlight .hi-icon { flex-shrink: 0; font-size: 15px; line-height: 1.4; }
+    .temoignage-projet-meta.is-placeholder { border-top-style: dashed; font-style: italic; color: rgba(255,255,255,0.3); font-size: 12px; }
+    .temoignage-summary { margin: 0; font-size: 12px; color: rgba(255,255,255,0.45) !important; line-height: 1.6; }
+    .temoignage-summary strong { color: rgba(255,255,255,0.7) !important; font-weight: 600; }
+    .temoignage-projet-context { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 12px 14px; }
+    .temoignage-projet-context .context-label { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.35); margin-bottom: 6px; }
+    .temoignage-projet-context p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+    .temoignage-projet-context.is-placeholder { border-style: dashed; background: none; }
+    .temoignage-projet-context.is-placeholder p { color: rgba(255,255,255,0.3); font-style: italic; }
+    .temoignage-projet-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .temoignage-projet-header .temoignage-projet-nom { flex-shrink: 0; }
+    .temoignage-projet-icon { width: 44px; height: 44px; border-radius: 10px; overflow: hidden; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.15); }
+    .temoignage-projet-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .temoignage-media { border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); }
+    .temoignage-media video, .temoignage-media img { width: 100%; display: block; }
+    .temoignage-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .temoignage-thumbs img { width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); display: block; }
+    .temoignage-thumbs.desktop { grid-template-columns: repeat(2, 1fr); }
+    .temoignage-thumbs.desktop img { aspect-ratio: 16 / 10; }
+    .temoignage-thumbs.desktop.stack { grid-template-columns: 1fr; }
+    .temoignage-thumbs.desktop.stack img { aspect-ratio: auto; object-fit: unset; background: none; height: auto; }
+    .temoignage-thumbs.two { grid-template-columns: repeat(2, 1fr); }
+    .temoignage-thumbs.two img { aspect-ratio: auto; object-fit: unset; background: none; height: auto; }
+    .temoignage-liens { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .temoignage-liens a { display: inline-block; }
+    .temoignage-liens a.webapp-btn { display: flex; }
+    .temoignage-liens img { height: 32px; display: block; }
+    .temoignage-liens .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); }
+    .temoignage-liens.inline { gap: 6px; margin-top: 5px; }
+    .temoignage-liens.inline .icon-btn { width: 22px; height: 22px; border-radius: 6px; }
+    .temoignage-liens.inline .icon-btn svg { width: 12px; height: 12px; }
+    .temoignage-liens.compact { gap: 8px; margin-left: auto; }
+    .temoignage-liens.compact img { height: 34px; }
+    .temoignage-liens.compact .icon-btn { width: 34px; height: 34px; border-radius: 8px; }
+    .temoignage-liens.compact .icon-btn svg { width: 17px; height: 17px; }
+    .temoignage-extra { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #ffffff; text-decoration: none; font-size: 14px; width: fit-content; }
+    .webapp-btn { display: flex; flex-direction: row; align-items: center; gap: 5px; width: fit-content; height: 34px; border-radius: 5px; background: #000000; border: 1px solid rgba(255,255,255,0.45); color: #ffffff; text-decoration: none; overflow: hidden; padding: 0 10px 0 8px; }
+    .webapp-btn .wb-icon { flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .webapp-btn .wb-label { display: flex; flex-direction: column; justify-content: center; flex: 1; line-height: 1.1; text-align: left; white-space: normal; }
+    .webapp-btn .wb-line1 { font-size: 8px; font-weight: 500; color: rgba(255,255,255,0.75); }
+    .webapp-btn .wb-line2 { font-size: 13px; font-weight: 700; }
+
+    .anciens-titre { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.5); margin: 0 0 20px; padding-top: 48px; border-top: 2px solid rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.06em; }
+    .projets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .projet-card { border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 1.25rem; display: flex; flex-direction: column; gap: 16px; }
+    .projet-header { display: flex; align-items: center; gap: 14px; }
+    .projet-icon { width: 56px; height: 56px; border-radius: 12px; overflow: hidden; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.15); }
+    .projet-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .projet-nom { font-size: 18px; font-weight: 500; color: #ffffff; margin: 0; }
+    .projet-auteur { font-size: 13px; color: rgba(255,255,255,0.5); margin: 4px 0 0; }
+    .projet-desc { font-size: 14px; color: rgba(255,255,255,0.65); margin: 0; line-height: 1.5; }
+    .projet-captures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .projet-captures img { width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); display: block; }
+    .projet-liens { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .projet-liens a { display: inline-block; }
+    .projet-liens a.webapp-btn { display: flex; }
+    .projet-liens img { height: 32px; display: block; }
+  </style>
+
+  <div class="temoignages-list">
+
+    <!-- Jean-François Plane -->
+    <div class="temoignage-row">
+      <div class="temoignage-identity">
+        <div class="temoignage-header">
+          <div class="temoignage-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6aa26844dd867dc12d0d8688.jpg" alt="Jean-François Plane" /></div>
+          <div>
+            <div class="temoignage-nom-row"><p class="temoignage-nom">Jean-François Plane</p><span class="temoignage-stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></span></div>
+            <div class="temoignage-liens inline">
+          <a href="https://jfyoga.fr/" target="_blank" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+          <a href="https://www.instagram.com/jfyoga/" target="_blank" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="rgba(255,255,255,0.8)" stroke="none"/></svg></a>
+        </div>
+          </div>
+        </div>
+        <blockquote class="temoignage-quote">Je suis professeur de yoga, pas du tout développeur ni informaticien. Avec l'IA, je me suis dit que c'était le moment de sauter le pas et de créer l'outil dont je rêvais, grâce à Studio IA, <span class="quote-highlight">j'ai fini par créer deux applications</span>.</blockquote>
+        <div class="temoignage-media">
+          <video controls>
+            <source src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a82c32299074f5ef61f60eb.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="temoignage-projets">
+        <div class="temoignage-projet">
+          <div class="temoignage-projet-header">
+            <div class="temoignage-projet-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a82c69699074f5ef62555a2.png" alt="SYJO icon" /></div>
+            <p class="temoignage-projet-nom">SYJO</p>
+            <div class="temoignage-liens compact">
+            <a href="https://apps.apple.com/fr/app/syjo/id6793412873" target="_blank"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469ff82912d6595a91d.svg" alt="App Store" /></a>
+            <a href="https://play.google.com/store/apps/details?id=com.jfapp.yogapp" target="_blank"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469130d14b612831387.svg" alt="Google Play" /></a>
+          </div>
+          </div>
+          <p class="temoignage-projet-desc">La gestion de cours simplifiée entre profs et élèves de yoga.</p>
+          <div class="temoignage-thumbs two">
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a82c605a6a03cda0646b9d6.png" alt="SYJO capture 1" />
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a82c60599074f5ef624c0df.png" alt="SYJO capture 3" />
+          </div>
+          <div class="meta-highlight"><span class="hi-icon">🔮</span><span>Paiements marketplace via <strong>Stripe Connect</strong>, chaque professeur de yoga encaisse directement ses cours sur l'app.</span></div>
+        </div>
+        <div class="temoignage-projet">
+          <div class="temoignage-projet-header">
+            <div class="temoignage-projet-icon"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8d/87/f0/8d87f0cb-277e-0951-9051-abdc81c39d60/Placeholder.mill/400x400Icon.ApSiOS01-75.webp" alt="Calorie Juste icon" /></div>
+            <p class="temoignage-projet-nom">Calorie Juste</p>
+            <div class="temoignage-liens compact">
+            <a href="https://apps.apple.com/fr/app/calorie-juste/id6791612401" target="_blank"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469ff82912d6595a91d.svg" alt="App Store" /></a>
+            <a href="https://play.google.com/store/apps/details?id=com.caloriejuste.app&hl=fr" target="_blank"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469130d14b612831387.svg" alt="Google Play" /></a>
+          </div>
+          </div>
+          <p class="temoignage-projet-desc">Calcule votre objectif calorique du jour, simplement.</p>
+          <div class="temoignage-thumbs two">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c5/f9/73/c5f97350-11f8-c07f-580d-0b97df3da0f8/cj-01.png/600x1300bb.webp" alt="Calorie Juste capture 1" />
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a9/1c/08/a91c089c-6f94-9a13-588c-3265fffd5452/cj-02.png/600x1300bb.webp" alt="Calorie Juste capture 2" />
+          </div>
+          <div class="meta-highlight"><span class="hi-icon">🔮</span><span>Abonnement classique géré avec <strong>RevenueCat</strong>, la brique standard pour monétiser une app mobile par souscription.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gabriel Segreto -->
+    <div class="temoignage-row">
+      <div class="temoignage-identity">
+        <div class="temoignage-header">
+          <div class="temoignage-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6aa272a5dd867dc12d0e79fb.jpeg" alt="Gabriel Segreto" /></div>
+          <div>
+            <div class="temoignage-nom-row"><p class="temoignage-nom">Gabriel Segreto</p><span class="temoignage-stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></span></div>
+            <div class="temoignage-liens inline">
+          <a href="https://sungo.app/" target="_blank" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+          <a href="https://www.instagram.com/sungo.application/" target="_blank" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="rgba(255,255,255,0.8)" stroke="none"/></svg></a>
+          <a href="https://www.tiktok.com/@sungo.appli" target="_blank" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.8)"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg></a>
+        </div>
+          </div>
+        </div>
+        <blockquote class="temoignage-quote">Je viens du ferroviaire, rien à voir avec les applications mobiles. <span class="quote-highlight">Le résultat avec l'IA a été très bluffant</span> : des choses qui m'auraient pris des semaines, voire des mois, faites en un temps record.</blockquote>
+        <div class="temoignage-media">
+          <video controls poster="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a2685e4f607d4002bc7d641.png">
+            <source src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a268321fc95b24549bcfaa7.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="temoignage-projets">
+        <div class="temoignage-projet">
+          <div class="temoignage-projet-header">
+            <div class="temoignage-projet-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198df580841a99db81dc45.webp" alt="SUNGO icon" /></div>
+            <p class="temoignage-projet-nom">SUNGO</p>
+            <div class="temoignage-liens compact">
+            <a href="https://apps.apple.com/us/app/sungo/id6774592051" target="_blank"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469ff82912d6595a91d.svg" alt="App Store" /></a>
+            <a href="https://play.google.com/store/apps/details?id=com.sungo.app&hl=fr" target="_blank"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469130d14b612831387.svg" alt="Google Play" /></a>
+            <a href="https://web.sungo.app/" target="_blank" class="webapp-btn"><span class="wb-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M6 4l14 8-14 8V4z"/></svg></span><span class="wb-label"><span class="wb-line1">Essayer</span><span class="wb-line2">l'application</span></span></a>
+          </div>
+          </div>
+          <p class="temoignage-projet-desc">Simplifiez l'organisation de tous vos évènements.</p>
+          <div class="temoignage-thumbs">
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198df5130d14b6128382cc.webp" alt="SUNGO capture 1" />
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198df5337267cd86ee8dcd.webp" alt="SUNGO capture 2" />
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198df55be84ad64032a7d7.webp" alt="SUNGO capture 3" />
+          </div>
+          <div class="meta-highlight"><span class="hi-icon">🔮</span><span>Gabriel avait passé près d'un an sur une première version avec <strong>FlutterFlow</strong>, il l'a intégralement refaite avec l'IA en 2 mois, publication sur les stores incluse.</span></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Nadia Pamphile -->
+    <div class="temoignage-row">
+      <div class="temoignage-identity">
+        <div class="temoignage-header">
+          <div class="temoignage-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6aa274dea966179875f4fdc9.jpg" alt="Nadia Pamphile" /></div>
+          <div>
+            <div class="temoignage-nom-row"><p class="temoignage-nom">Nadia Pamphile</p><span class="temoignage-stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></span></div>
+          </div>
+        </div>
+        <blockquote class="temoignage-quote">Studio IA m'a permis d'avancer pas à pas, sereinement, sur Essence Lunaire. Aujourd'hui <span class="quote-highlight">je suis beaucoup plus sereine et autonome</span>.</blockquote>
+        <div class="temoignage-media">
+          <video controls>
+            <source src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a82c322fe4291bd10a2fb02.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="temoignage-projets">
+        <div class="temoignage-projet">
+          <div class="temoignage-projet-header">
+            <div class="temoignage-projet-icon"><img src="https://essence-lunaire.vercel.app/apple-touch-icon.png" alt="Essence Lunaire icon" /></div>
+            <p class="temoignage-projet-nom">Essence Lunaire</p>
+            <div class="temoignage-liens compact">
+            <a href="https://essence-lunaire.vercel.app/" target="_blank" class="webapp-btn"><span class="wb-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M6 4l14 8-14 8V4z"/></svg></span><span class="wb-label"><span class="wb-line1">Essayer</span><span class="wb-line2">l'application</span></span></a>
+          </div>
+          </div>
+          <p class="temoignage-projet-desc">Une guidance symbolique quotidienne pour votre potentiel créateur.</p>
+          <div class="temoignage-thumbs">
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a82c4be99074f5ef623fb91.png" alt="Essence Lunaire capture 1" />
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a82c4befe4291bd10a51249.png" alt="Essence Lunaire capture 2" />
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a82c4becf50f900f2fd9621.png" alt="Essence Lunaire capture 3" />
+          </div>
+          <div class="meta-highlight"><span class="hi-icon">🔮</span><span>Nadia partait de zéro, elle avait testé plusieurs outils sans réussir à avancer seule. La formation l'a guidée pas à pas jusqu'à la publication.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Eliel Delrue et David Folier -->
+    <div class="temoignage-row">
+      <div class="temoignage-identity">
+        <div class="temoignage-header">
+          <div class="temoignage-icon-group">
+            <div class="temoignage-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6aa27672a25ea54318e76f2b.jpeg" alt="David Folier" /></div>
+            <div class="temoignage-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6aa27672bfc1456f8c9c5d3a.png" alt="Eliel Delrue" /></div>
+          </div>
+          <div>
+            <div class="temoignage-nom-row"><p class="temoignage-nom">Eliel Delrue et David Folier</p><span class="temoignage-stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></span></div>
+            <div class="temoignage-liens inline">
+          <a href="https://louetonbien.fr/" target="_blank" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+          <a href="https://www.instagram.com/louetonbien.fr/" target="_blank" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="rgba(255,255,255,0.8)" stroke="none"/></svg></a>
+          <a href="https://www.linkedin.com/company/louetonbien/" target="_blank" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.8)"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+          </div>
+        </div>
+        <blockquote class="temoignage-quote"><span class="quote-highlight">Un grand merci à Driss</span>, qui nous accompagne depuis un peu plus d'un an sur le projet.</blockquote>
+        <div class="temoignage-media">
+          <video controls poster="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198a654fbcad202b5bf9bd.png">
+            <source src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a2689d6da24932f125ac2bf.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="temoignage-projets">
+        <div class="temoignage-projet">
+          <div class="temoignage-projet-header">
+            <div class="temoignage-projet-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198b1bad28ab572b1d7253.jpg" alt="LoueTonBien icon" /></div>
+            <p class="temoignage-projet-nom">LoueTonBien</p>
+            <div class="temoignage-liens compact">
+            <a href="https://app.louetonbien.fr/" target="_blank" class="webapp-btn"><span class="wb-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M6 4l14 8-14 8V4z"/></svg></span><span class="wb-label"><span class="wb-line1">Essayer</span><span class="wb-line2">l'application</span></span></a>
+          </div>
+          </div>
+          <p class="temoignage-projet-desc">Louez ce dont vous avez besoin, près de chez vous.</p>
+          <div class="temoignage-thumbs">
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198b1bad28ab572b1d7254.png" alt="LoueTonBien capture 1" />
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198b1bad28ab572b1d7255.png" alt="LoueTonBien capture 2" />
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198b1bff82912d6595f45c.png" alt="LoueTonBien capture 3" />
+          </div>
+          <div class="meta-highlight"><span class="hi-icon">🔮</span><span>Le sujet le plus travaillé : le paiement <strong>marketplace</strong> entre particuliers via Stripe Connect.</span></div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- Jean-Pierre Timoner -->
+    <div class="temoignage-row">
+      <div class="temoignage-identity">
+        <div class="temoignage-header">
+          <div class="temoignage-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6aa279788d826740050ecd04.jpeg" alt="Jean-Pierre Timoner" /></div>
+          <div>
+            <div class="temoignage-nom-row"><p class="temoignage-nom">Jean-Pierre Timoner</p><span class="temoignage-stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></span></div>
+            <div class="temoignage-liens inline">
+          <a href="https://www.jeanpierretimoner-mtc.com/" target="_blank" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        </div>
+          </div>
+        </div>
+        <blockquote class="temoignage-quote">Cette application n'aurait pas pu être réalisée sans l'IA et sans la formation de Driss. <span class="quote-highlight">Ça a complètement changé la donne</span> dans la création d'applications, je suis maintenant autonome.</blockquote>
+        <div class="temoignage-media">
+          <video controls>
+            <source src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a2baa800b818c92b35d9506.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="temoignage-projets">
+        <div class="temoignage-projet">
+          <div class="temoignage-projet-header">
+            <div class="temoignage-projet-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a2baa79fac7f5cea77621ca.png" alt="ZangFuFood icon" /></div>
+            <p class="temoignage-projet-nom">ZangFuFood</p>
+            <div class="temoignage-liens compact">
+            <a href="https://zang-fu-food.vercel.app/" target="_blank" class="webapp-btn"><span class="wb-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M6 4l14 8-14 8V4z"/></svg></span><span class="wb-label"><span class="wb-line1">Essayer</span><span class="wb-line2">l'application</span></span></a>
+          </div>
+          </div>
+          <p class="temoignage-projet-desc">Nutrition énergétique chinoise pour harmoniser votre santé.</p>
+          <div class="temoignage-thumbs two">
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a2baa80c53e51acc09d8efe.png" alt="ZangFuFood capture 2" />
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a2baa800b818c92b35d950f.png" alt="ZangFuFood capture 3" />
+          </div>
+          <div class="meta-highlight"><span class="hi-icon">🔮</span><span>Reprise depuis <strong>FlutterFlow</strong>, puis développée avec l'IA.</span></div>
+        </div>
+        <div class="temoignage-projet">
+          <div class="temoignage-projet-header">
+            <div class="temoignage-projet-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6aa27a0ba25ea54318e7c899.png" alt="Synoria icon" /></div>
+            <p class="temoignage-projet-nom">Synoria</p>
+            <div class="temoignage-liens compact">
+              <a href="https://www.logiciel-synoria.fr/" target="_blank" class="webapp-btn"><span class="wb-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M6 4l14 8-14 8V4z"/></svg></span><span class="wb-label"><span class="wb-line1">Essayer</span><span class="wb-line2">l'application</span></span></a>
+            </div>
+          </div>
+          <p class="temoignage-projet-desc">Centralise dossiers, séances et factures, sans cloud.</p>
+          <div class="temoignage-thumbs desktop stack">
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6aa279e1a25ea54318e7c4d3.png" alt="Synoria capture 1" />
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6aa279e1bfc1456f8c9cb59c.png" alt="Synoria capture 2" />
+          </div>
+          <div class="meta-highlight"><span class="hi-icon">🔮</span><span>Stockage <strong>100% local</strong>, la vraie valeur du projet.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fodé Mohamed Touré -->
+    <div class="temoignage-row">
+      <div class="temoignage-identity">
+        <div class="temoignage-header">
+          <div class="temoignage-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6aa28411a25ea54318e8e596.png" alt="Fodé Mohamed Touré" /></div>
+          <div>
+            <div class="temoignage-nom-row"><p class="temoignage-nom">Fodé Mohamed Touré</p><span class="temoignage-stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></span></div>
+            <div class="temoignage-liens inline">
+          <a href="https://www.tiktok.com/@citiyen.eyes" target="_blank" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.8)"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg></a>
+          <a href="https://www.linkedin.com/in/toure-fode-mohamed-141696316/" target="_blank" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.8)"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+          </div>
+        </div>
+        <blockquote class="temoignage-quote">Sur FlutterFlow, un bug pouvait me bloquer plusieurs mois sans solution. Avec Claude, ça n'existe plus, c'est une formation que je recommande, <span class="quote-highlight">le gain de temps est exceptionnel</span>.</blockquote>
+        <div class="temoignage-media">
+          <video controls>
+            <source src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a27d05849e55f8519c33d79.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="temoignage-projets">
+        <div class="temoignage-projet">
+          <div class="temoignage-projet-header">
+            <div class="temoignage-projet-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198c4aff82912d659601e0.webp" alt="CitizenEyes icon" /></div>
+            <p class="temoignage-projet-nom">CitizenEyes</p>
+            <div class="temoignage-liens compact">
+            <a href="https://play.google.com/store/apps/details?id=com.mycompany.furbanit&safe=active" target="_blank"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469130d14b612831387.svg" alt="Google Play" /></a>
+          </div>
+          </div>
+          <p class="temoignage-projet-desc">Urbanisme et villes durables, plus humaines.</p>
+          <div class="temoignage-thumbs two">
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198c4a4fbcad202b5c0f38.webp" alt="CitizenEyes capture 1" />
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198c4a4fbcad202b5c0f37.webp" alt="CitizenEyes capture 2" />
+          </div>
+          <div class="meta-highlight"><span class="hi-icon">🔮</span><span>Entièrement refaite à 100% avec <strong>Claude Code</strong>.</span></div>
+        </div>
+        <div class="temoignage-projet">
+          <div class="temoignage-projet-header">
+            <div class="temoignage-projet-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198c4aff82912d659601e0.webp" alt="CitizenEyes SaaS icon" /></div>
+            <p class="temoignage-projet-nom">CitizenEyes SaaS</p>
+            <div class="temoignage-liens compact">
+              <a href="https://www.citizeneyes.fr/" target="_blank" class="webapp-btn"><span class="wb-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M6 4l14 8-14 8V4z"/></svg></span><span class="wb-label"><span class="wb-line1">Essayer</span><span class="wb-line2">l'application</span></span></a>
+            </div>
+          </div>
+          <p class="temoignage-projet-desc">La version SaaS, pour cabinets d'urbanisme et mairies.</p>
+          <div class="temoignage-thumbs desktop stack">
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6aa282bb8d826740050fd450.png" alt="CitizenEyes SaaS capture 1" />
+            <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6aa282b98d826740050fd3e9.png" alt="CitizenEyes SaaS capture 2" />
+          </div>
+          <div class="meta-highlight"><span class="hi-icon">🔮</span><span>Un nouveau projet à part, développé à 100% avec <strong>Claude Code</strong>, cette fois pour les professionnels.</span></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- AJOUTER LES PROCHAINS TÉMOIGNAGES ICI -->
+
+  </div>
+
+  <p class="anciens-titre">D'autres projets réalisés par d'anciens clients</p>
+  <div class="projets-grid">
+
+    <!-- EasyPlanning -->
+    <div class="projet-card">
+      <div class="projet-header">
+        <div class="projet-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198927b16b46ab1e68693d.jpeg" alt="EasyPlanning icon" /></div>
+        <div>
+          <p class="projet-nom">EasyPlanning</p>
+          <p class="projet-auteur">Développé par Arona Ribeiro</p>
+        </div>
+      </div>
+      <p class="projet-desc">Votre tour de contrôle pour missions, trajets et équipes.</p>
+      <div class="projet-liens">
+        <a href="https://app.easyplanning.online/" target="_blank" class="webapp-btn"><span class="wb-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M6 4l14 8-14 8V4z"/></svg></span><span class="wb-label"><span class="wb-line1">Essayer</span><span class="wb-line2">l'application</span></span></a>
+        <a href="https://easyplanning.online/" target="_blank" style="display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        <a href="https://www.linkedin.com/in/arona-ribeiro-de-almeida-8517762a6/" target="_blank" style="display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08);"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.8)"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+      <div class="projet-captures">
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a1989274fbcad202b5be7dc.png" alt="EasyPlanning capture 1" />
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a19892780841a99db81a30b.png" alt="EasyPlanning capture 2" />
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a1989275be84ad640326c02.png" alt="EasyPlanning capture 3" />
+      </div>
+      <a href="https://www.youtube.com/watch?v=Bjb2P3GY098&t=93s" target="_blank" style="display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:#ffffff; text-decoration:none; font-size:14px;">▶ Voir l'interview complète</a>
+    </div>
+
+    <!-- Comunéo -->
+    <div class="projet-card">
+      <div class="projet-header">
+        <div class="projet-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198803045e32379ffdce92.webp" alt="Comunéo icon" /></div>
+        <div>
+          <p class="projet-nom">Comunéo</p>
+          <p class="projet-auteur">Développé par FeatMultimedia</p>
+        </div>
+      </div>
+      <p class="projet-desc">Le réseau des acteurs locaux.</p>
+      <div class="projet-liens">
+        <a href="https://apps.apple.com/fr/app/comun%C3%A9o/id6738924281" target="_blank"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469ff82912d6595a91d.svg" alt="App Store" /></a>
+        <a href="https://play.google.com/store/apps/details?id=com.featcomuneo.comuneo&pcampaignid=web_share" target="_blank"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469130d14b612831387.svg" alt="Google Play" /></a>
+        <a href="https://comuneo.io/" target="_blank" style="display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+      </div>
+      <div class="projet-captures">
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198803130d14b612833c09.webp" alt="Comunéo capture 1" />
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a1988034fbcad202b5bdc47.webp" alt="Comunéo capture 2" />
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198803130d14b612833c0a.webp" alt="Comunéo capture 3" />
+      </div>
+      <a href="https://www.youtube.com/watch?v=zc-UWqIXevo" target="_blank" style="display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:#ffffff; text-decoration:none; font-size:14px;">▶ Voir l'interview complète</a>
+    </div>
+
+    <!-- SF6 Universe -->
+    <div class="projet-card">
+      <div class="projet-header">
+        <div class="projet-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a27d208fc95b24549d59b83.webp" alt="SF6 Universe icon" /></div>
+        <div>
+          <p class="projet-nom">SF6 Universe</p>
+          <p class="projet-auteur">Développé par Xavier Claire</p>
+        </div>
+      </div>
+      <div class="projet-liens">
+        <a href="https://apps.apple.com/fr/app/sf6-universe/id1660941527" target="_blank"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469ff82912d6595a91d.svg" alt="App Store" /></a>
+        <a href="https://play.google.com/store/apps/details?id=fr.karucode.sf6universe&hl=en_US" target="_blank"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469130d14b612831387.svg" alt="Google Play" /></a>
+      </div>
+      <div class="projet-captures">
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a27d208f607d4002be04700.webp" alt="SF6 Universe capture 1" />
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a27d208f607d4002be04701.webp" alt="SF6 Universe capture 2" />
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a27d208f607d4002be046fe.webp" alt="SF6 Universe capture 3" />
+      </div>
+      <a href="https://www.youtube.com/watch?v=Tkv0lmvez8Q" target="_blank" style="display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:#ffffff; text-decoration:none; font-size:14px;">▶ Voir l'interview complète</a>
+    </div>
+
+    <!-- Enjeux Football -->
+    <div class="projet-card">
+      <div class="projet-header">
+        <div class="projet-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a27d322fc95b24549d5b082.webp" alt="Enjeux Football icon" /></div>
+        <div>
+          <p class="projet-nom">Enjeux Football – Entraînement</p>
+          <p class="projet-auteur">Développé par Digital Enjeux Sport</p>
+        </div>
+      </div>
+      <div class="projet-liens">
+        <a href="https://apps.apple.com/fr/app/enjeux-sport-anti-douleurs/id1561181378#productRatings" target="_blank"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469ff82912d6595a91d.svg" alt="App Store" /></a>
+        <a href="https://play.google.com/store/apps/details?id=com.enjeuxspm.app" target="_blank"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469130d14b612831387.svg" alt="Google Play" /></a>
+        <a href="https://www.tiktok.com/@enjeuxfootball" target="_blank" style="display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08);"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.8)"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg></a>
+      </div>
+      <div class="projet-captures">
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a27d3220de795fc1319d794.webp" alt="Enjeux Football capture 1" />
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a27d322fc95b24549d5b084.webp" alt="Enjeux Football capture 2" />
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a27d3220de795fc1319d795.webp" alt="Enjeux Football capture 3" />
+      </div>
+      <a href="https://www.youtube.com/watch?v=md4o_09PFXI" target="_blank" style="display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:#ffffff; text-decoration:none; font-size:14px;">▶ Voir l'interview complète</a>
+    </div>
+
+    <!-- Hauméa Magazine -->
+    <div class="projet-card">
+      <div class="projet-header">
+        <div class="projet-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a27d49a2db4a9d19aeb292b.webp" alt="Hauméa Magazine icon" /></div>
+        <div>
+          <p class="projet-nom">Hauméa Magazine</p>
+          <p class="projet-auteur">Développé par Sébastien Gruhier</p>
+        </div>
+      </div>
+      <div class="projet-liens">
+        <a href="https://apps.apple.com/fr/app/haum%C3%A9a-magazine/id1568370013" target="_blank"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469ff82912d6595a91d.svg" alt="App Store" /></a>
+        <a href="https://play.google.com/store/apps/details?id=com.xilinus.haumeamagazine&gl=FR" target="_blank"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469130d14b612831387.svg" alt="Google Play" /></a>
+      </div>
+      <div class="projet-captures">
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a27d49a49e55f8519c3946c.webp" alt="Hauméa Magazine capture 1" />
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a27d49a49e55f8519c39469.webp" alt="Hauméa Magazine capture 2" />
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a27d49afc95b24549d5d294.webp" alt="Hauméa Magazine capture 3" />
+      </div>
+      <a href="https://www.youtube.com/watch?v=zLEMpL0dxUQ" target="_blank" style="display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:#ffffff; text-decoration:none; font-size:14px;">▶ Voir l'interview complète</a>
+    </div>
+
+    <!-- GSE-Web -->
+    <div class="projet-card">
+      <div class="projet-header">
+        <div class="projet-icon"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a27d5d9e3124f466c0d1c17.webp" alt="GSE-Web icon" /></div>
+        <div>
+          <p class="projet-nom">GSE-Web | Stock et inventaires</p>
+          <p class="projet-auteur">Développé par Frédéric Kulas</p>
+        </div>
+      </div>
+      <div class="projet-liens">
+        <a href="https://apps.apple.com/fr/app/gse-web/id1568577079" target="_blank"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469ff82912d6595a91d.svg" alt="App Store" /></a>
+        <a href="https://play.google.com/store/apps/details?id=com.klsconcept.gseweb" target="_blank"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469130d14b612831387.svg" alt="Google Play" /></a>
+      </div>
+      <div class="projet-captures">
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a27d5d949e55f8519c3b394.webp" alt="GSE-Web capture 1" />
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a27d5d9e3124f466c0d1c18.webp" alt="GSE-Web capture 2" />
+        <img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a27d5d949e55f8519c3b395.webp" alt="GSE-Web capture 3" />
+      </div>
+      <a href="https://www.youtube.com/watch?v=hZor3T6wDiE" target="_blank" style="display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:#ffffff; text-decoration:none; font-size:14px;">▶ Voir l'interview complète</a>
+    </div>
+
+    <!-- AJOUTER LES PROCHAINS PROJETS ICI -->
+
+  </div>
+</div>
