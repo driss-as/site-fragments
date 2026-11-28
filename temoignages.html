@@ -131,6 +131,16 @@
       .temoignages-paysage { grid-template-columns: minmax(0, 1fr); }
     }
     .applications-titre { padding-top: 48px; border-top: 2px solid rgba(255,255,255,0.35); }
+    .temoignages-carousel { margin-bottom: 40px; }
+    .temoignages-carousel-nav { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 18px; }
+    .temoignages-carousel-nav button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255,255,255,0.3); border-radius: 50%; background: rgba(255,255,255,0.06); color: #ffffff; font-size: 24px; cursor: pointer; }
+    .temoignages-carousel-nav button:hover { background: rgba(255,255,255,0.16); }
+    .temoignages-carousel-nav button:focus-visible, .temoignages-paysage:focus-visible { outline: 2px solid #e607ff; outline-offset: 4px; }
+    .temoignages-carousel .temoignages-paysage { display: flex; flex-wrap: nowrap; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.3) transparent; margin-bottom: 0; padding-bottom: 14px; }
+    .temoignages-carousel .temoignage-row { flex: 0 0 calc((100% - 28px) / 2); scroll-snap-align: start; }
+    @media (max-width: 600px) {
+      .temoignages-carousel .temoignage-row { flex-basis: 100%; }
+    }
   </style>
 
   <h2 class="temoignages-titre">Ils racontent leur expérience</h2>
@@ -191,7 +201,13 @@
 
   </div>
 
-  <div class="temoignages-list temoignages-paysage">
+  <section class="temoignages-carousel" aria-label="Témoignages vidéo au format paysage" aria-roledescription="carrousel">
+    <div class="temoignages-carousel-nav">
+      <button type="button" aria-label="Témoignages précédents" onclick="const track = this.closest('.temoignages-carousel').querySelector('.temoignages-paysage'); track.scrollBy({left: -(track.clientWidth + 28), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});">&#8592;</button>
+      <button type="button" aria-label="Témoignages suivants" onclick="const track = this.closest('.temoignages-carousel').querySelector('.temoignages-paysage'); track.scrollBy({left: track.clientWidth + 28, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});">&#8594;</button>
+    </div>
+    <div class="temoignages-list temoignages-paysage" tabindex="0" aria-label="Faites défiler pour découvrir les quatre témoignages">
+
     <!-- Gabriel Segreto -->
     <div class="temoignage-row">
       <div class="temoignage-identity">
@@ -274,6 +290,8 @@
 
     </div>
   </div>
+
+  </section>
 
   <h2 class="temoignages-titre applications-titre">Les applications de mes clients</h2>
   <div class="projets-grid">
