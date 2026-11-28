@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes projets | Driss AS</title>
+  <meta
+    name="description"
+    content="Découvrez les applications et projets numériques créés par Driss AS avec l'intelligence artificielle."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .das-carousel-page,
+    .das-carousel-page *,
+    .das-carousel-page *::before,
+    .das-carousel-page *::after {
+      box-sizing: border-box !important;
+    }
+
+    .das-carousel-page {
+      --bg: #000000;
+      --surface: #12101d;
+      --border: rgba(167, 139, 250, 0.18);
+      --text: #ffffff;
+      --muted: #aaa5b5;
+      --violet: #8b5cf6;
+      width: 100% !important;
+      height: clamp(480px, 68vh, 640px) !important;
+      max-height: 640px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: var(--bg) !important;
+      color: var(--text) !important;
+      font-family: Inter, Arial, sans-serif !important;
+      overflow: hidden !important;
+      position: relative !important;
+    }
+
+    .das-carousel-page .dasp-carousel-track {
+      display: flex !important;
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scroll-snap-type: x mandatory !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+      list-style: none !important;
+    }
+
+    .das-carousel-page .dasp-carousel-track::-webkit-scrollbar {
+      display: none !important;
+    }
+
+    .das-carousel-page .dasp-carousel-slide {
+      flex: 0 0 100% !important;
+      scroll-snap-align: center !important;
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      padding: clamp(1.25rem, 3vw, 2rem) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      justify-content: flex-start !important;
+      gap: clamp(0.85rem, 2vw, 1.25rem) !important;
+      list-style: none !important;
+      text-align: left !important;
+    }
+
+    .das-carousel-page .dasp-slide-header {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: clamp(1rem, 2.5vw, 1.75rem) !important;
+      width: 100% !important;
+      flex-wrap: wrap !important;
+    }
+
+    .das-carousel-page .dasp-slide-icon {
+      width: 52px !important;
+      height: 52px !important;
+      margin: 0 !important;
+      display: block !important;
+      border-radius: 14px !important;
+      object-fit: cover !important;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35) !important;
+      flex-shrink: 0 !important;
+    }
+
+    .das-carousel-page .dasp-slide-text {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.25rem !important;
+      max-width: 460px !important;
+      text-align: left !important;
+    }
+
+    .das-carousel-page .dasp-slide-title {
+      margin: 0 !important;
+      padding: 0 !important;
+      color: var(--text) !important;
+      font-family: Inter, Arial, sans-serif !important;
+      font-size: clamp(1.1rem, 2vw, 1.4rem) !important;
+      font-weight: 800 !important;
+      line-height: 1.15 !important;
+    }
+
+    .das-carousel-page .dasp-slide-description {
+      margin: 0 !important;
+      padding: 0 !important;
+      color: var(--muted) !important;
+      font-size: clamp(0.8rem, 1.1vw, 0.9rem) !important;
+      line-height: 1.45 !important;
+    }
+
+    .das-carousel-page .dasp-slide-links {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.6rem !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      flex-shrink: 0 !important;
+    }
+
+    .das-carousel-page .dasp-slide-screenshots {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: clamp(0.75rem, 2vw, 1.25rem) !important;
+      width: 100% !important;
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      list-style: none !important;
+      overflow-x: auto !important;
+      scrollbar-width: none !important;
+    }
+
+    .das-carousel-page .dasp-slide-screenshots::-webkit-scrollbar {
+      display: none !important;
+    }
+
+    .das-carousel-page .dasp-slide-screenshots img {
+      height: auto !important;
+      max-height: clamp(220px, 48vh, 460px) !important;
+      width: auto !important;
+      max-width: 220px !important;
+      margin: 0 !important;
+      display: block !important;
+      border-radius: 16px !important;
+      border: none !important;
+      flex-shrink: 0 !important;
+    }
+
+    .das-carousel-page .dasp-screenshot-placeholder {
+      height: clamp(220px, 48vh, 460px) !important;
+      width: 200px !important;
+      flex-shrink: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border: 1px dashed var(--border) !important;
+      border-radius: 16px !important;
+      background: rgba(255, 255, 255, 0.02) !important;
+      color: rgba(255, 255, 255, 0.25) !important;
+      font-size: 0.85rem !important;
+      font-weight: 600 !important;
+      text-align: center !important;
+      padding: 1rem !important;
+    }
+
+    .das-carousel-page .dasp-slide-link {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      min-width: 160px !important;
+      padding: 0.85rem 1.5rem !important;
+      border: 1px solid var(--violet) !important;
+      border-radius: 8px !important;
+      background: transparent !important;
+      color: #ffffff !important;
+      font-size: 0.95rem !important;
+      font-weight: 700 !important;
+      text-decoration: none !important;
+      transition: background-color 180ms ease !important;
+    }
+
+    .das-carousel-page .dasp-slide-link:hover,
+    .das-carousel-page .dasp-slide-link:focus-visible {
+      background: var(--violet) !important;
+    }
+
+    .das-carousel-page .dasp-webapp-btn {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      gap: 5px !important;
+      width: fit-content !important;
+      height: 34px !important;
+      margin: 0 !important;
+      padding: 0 10px 0 8px !important;
+      border-radius: 5px !important;
+      background: #000000 !important;
+      border: 1px solid rgba(255, 255, 255, 0.45) !important;
+      color: #ffffff !important;
+      text-decoration: none !important;
+      overflow: hidden !important;
+    }
+
+    .das-carousel-page .dasp-webapp-btn .dasp-wb-icon {
+      flex-shrink: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    .das-carousel-page .dasp-webapp-btn .dasp-wb-label {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      flex: 1 !important;
+      line-height: 1.1 !important;
+      text-align: left !important;
+      white-space: normal !important;
+    }
+
+    .das-carousel-page .dasp-webapp-btn .dasp-wb-line1 {
+      font-size: 8px !important;
+      font-weight: 500 !important;
+      color: rgba(255, 255, 255, 0.75) !important;
+    }
+
+    .das-carousel-page .dasp-webapp-btn .dasp-wb-line2 {
+      font-size: 13px !important;
+      font-weight: 700 !important;
+    }
+
+    .das-carousel-page .dasp-carousel-dots {
+      position: absolute !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: clamp(1rem, 3vh, 2rem) !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.5rem !important;
+      list-style: none !important;
+      z-index: 2 !important;
+    }
+
+    .das-carousel-page .dasp-carousel-dots button {
+      width: 8px !important;
+      height: 8px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      border-radius: 999px !important;
+      background: rgba(255, 255, 255, 0.25) !important;
+      cursor: pointer !important;
+      transition: background-color 180ms ease, width 180ms ease !important;
+    }
+
+    .das-carousel-page .dasp-carousel-dots button[aria-current="true"] {
+      width: 22px !important;
+      background: var(--violet) !important;
+    }
+
+    @media (max-width: 640px) {
+      .das-carousel-page .dasp-carousel-slide {
+        gap: 1.1rem !important;
+      }
+
+      .das-carousel-page .dasp-slide-link {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+      }
+    }
+  </style>
+</head>
+<body style="margin: 0; background: #000000;">
+  <div class="das-carousel-page">
+    <ul class="dasp-carousel-track" data-carousel-track>
+
+      <!-- SafeKit -->
+      <li class="dasp-carousel-slide">
+        <div class="dasp-slide-header">
+          <img class="dasp-slide-icon" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9c/6e/f1/9c6ef15a-bec4-cb6c-a200-bb061d04fd5c/Placeholder.mill/400x400Icon.ApSiOS01-75.webp" alt="Icône SafeKit">
+          <div class="dasp-slide-text">
+            <p class="dasp-slide-title" role="heading" aria-level="1">SafeKit</p>
+            <p class="dasp-slide-description">Organise tes kits et reste prêt en toute situation.</p>
+          </div>
+          <div class="dasp-slide-links">
+          <a href="https://apps.apple.com/us/app/safekit/id6757811223" target="_blank" rel="noopener noreferrer"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469ff82912d6595a91d.svg" alt="App Store" style="height:40px; display:block;" /></a>
+        </div>
+        </div>
+        <ul class="dasp-slide-screenshots">
+          <li><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/29/b5/69/29b56960-c77e-851a-a90a-605e9d636d52/safekit-en-01-home.png/600x1300bb.webp" alt="Capture SafeKit 1"></li>
+          <li><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ad/a9/dd/ada9dd7c-d1e6-86a9-b73e-f61f51c0cfc0/safekit-en-02-guides.png/600x1300bb.webp" alt="Capture SafeKit 2"></li>
+          <li><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/78/d7/fd78d776-2470-a182-8dbe-72d329bf05ce/safekit-en-03-map.png/600x1300bb.webp" alt="Capture SafeKit 3"></li>
+          <li><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b4/57/9b/b4579bd2-cc96-e131-b9c5-ee2a36987baf/safekit-en-04-tools.png/600x1300bb.webp" alt="Capture SafeKit 4"></li>
+        </ul>
+      </li>
+
+      <!-- ParkLover -->
+      <li class="dasp-carousel-slide">
+        <div class="dasp-slide-header">
+          <img class="dasp-slide-icon" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e1/1d/f2/e11df287-796a-d469-3b6d-7c702af33627/Placeholder.mill/400x400Icon.ApSiOS01-75.webp" alt="Icône ParkLover">
+          <div class="dasp-slide-text">
+            <p class="dasp-slide-title" role="heading" aria-level="1">ParkLover</p>
+            <p class="dasp-slide-description">Temps d'attente, carte et météo pour tes parcs d'attractions.</p>
+          </div>
+          <div class="dasp-slide-links">
+          <a href="https://apps.apple.com/us/app/parklover/id6796438455" target="_blank" rel="noopener noreferrer"><img src="https://assets.cdn.filesafe.space/WsuNDzTOv387VuCwK6Gx/media/6a198469ff82912d6595a91d.svg" alt="App Store" style="height:40px; display:block;" /></a>
+        </div>
+        </div>
+        <ul class="dasp-slide-screenshots">
+          <li><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/6e/bf/fd6ebff3-417d-1afe-4fec-d38cff0815ff/01-accueil-voyages-1179x2556.PNG/600x1334bb.webp" alt="Capture ParkLover 1"></li>
+          <li><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/95/0d/db/950ddbb2-be72-4b38-a489-c25c302ff2cd/02-decouverte-parcours-1179x2556.PNG/600x1334bb.webp" alt="Capture ParkLover 2"></li>
+          <li><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/01/44/f2/0144f251-4a77-3c56-2bfc-90e4992b5763/03-carte-et-parcours-1179x2556.PNG/600x1334bb.webp" alt="Capture ParkLover 3"></li>
+          <li><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9f/70/b4/9f70b4d4-aecd-735c-673f-857eda67c89a/06-detail-attraction-1179x2556.PNG/600x1334bb.webp" alt="Capture ParkLover 4"></li>
+          <li><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b6/d8/fc/b6d8fc91-2b83-a4c2-c026-52f7cd3ec55d/04-temps-attente-parc-1179x2556.PNG/600x1334bb.webp" alt="Capture ParkLover 5"></li>
+        </ul>
+      </li>
+
+      <!-- AJOUTER LES PROCHAINS PROJETS ICI -->
+
+    </ul>
+
+    <ul class="dasp-carousel-dots" data-carousel-dots></ul>
+  </div>
+
+  <script>
+    function initDasCarousel() {
+      var track = document.querySelector('[data-carousel-track]');
+      var dotsList = document.querySelector('[data-carousel-dots]');
+      if (!track || !dotsList || dotsList.dataset.initialized) return;
+      dotsList.dataset.initialized = 'true';
+      var slides = Array.prototype.slice.call(track.children);
+      var slideCount = slides.length;
+
+      // Clone du premier slide, ajouté à la fin, pour un défilement infini fluide
+      var loopClone = slides[0].cloneNode(true);
+      loopClone.setAttribute('aria-hidden', 'true');
+      loopClone.setAttribute('inert', '');
+      track.appendChild(loopClone);
+      var extendedSlides = slides.concat([loopClone]);
+
+      slides.forEach(function (slide, i) {
+        var li = document.createElement('li');
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', 'Voir le projet ' + (i + 1));
+        btn.setAttribute('aria-current', i === 0 ? 'true' : 'false');
+        btn.addEventListener('click', function () {
+          currentIndex = i;
+          track.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' });
+        });
+        li.appendChild(btn);
+        dotsList.appendChild(li);
+      });
+      var dots = Array.prototype.slice.call(dotsList.querySelectorAll('button'));
+      var currentIndex = 0;
+      var snapTimer = null;
+
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var index = extendedSlides.indexOf(entry.target);
+            currentIndex = index;
+            var dotIndex = index % slideCount;
+            dots.forEach(function (dot, i) {
+              dot.setAttribute('aria-current', i === dotIndex ? 'true' : 'false');
+            });
+
+            if (index === slideCount) {
+              if (snapTimer) clearTimeout(snapTimer);
+              snapTimer = setTimeout(function () {
+                track.style.scrollBehavior = 'auto';
+                track.scrollTo({ left: slides[0].offsetLeft, behavior: 'auto' });
+                track.style.scrollBehavior = '';
+                currentIndex = 0;
+              }, 500);
+            }
+          });
+        },
+        { root: track, threshold: 0.6 }
+      );
+      extendedSlides.forEach(function (slide) { observer.observe(slide); });
+
+      // Défilement automatique
+      var AUTOPLAY_DELAY = 5000;
+      var RESUME_DELAY = 6000;
+      var autoplayTimer = null;
+      var resumeTimer = null;
+
+      function goToNext() {
+        var nextIndex = currentIndex + 1;
+        track.scrollTo({ left: extendedSlides[nextIndex].offsetLeft, behavior: 'smooth' });
+      }
+
+      function startAutoplay() {
+        stopAutoplay();
+        autoplayTimer = setInterval(goToNext, AUTOPLAY_DELAY);
+      }
+
+      function stopAutoplay() {
+        if (autoplayTimer) {
+          clearInterval(autoplayTimer);
+          autoplayTimer = null;
+        }
+      }
+
+      function pauseAndResumeLater() {
+        stopAutoplay();
+        if (resumeTimer) clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(startAutoplay, RESUME_DELAY);
+      }
+
+      track.addEventListener('pointerdown', pauseAndResumeLater);
+      track.addEventListener('touchstart', pauseAndResumeLater, { passive: true });
+      track.addEventListener('mouseenter', stopAutoplay);
+      track.addEventListener('mouseleave', startAutoplay);
+      dotsList.addEventListener('click', pauseAndResumeLater);
+
+      if (slides.length > 1) startAutoplay();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initDasCarousel);
+    } else {
+      initDasCarousel();
+    }
+    window.addEventListener('load', initDasCarousel);
+    setTimeout(initDasCarousel, 800);
+  </script>
+</body>
+</html>
