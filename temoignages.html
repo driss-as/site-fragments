@@ -158,6 +158,8 @@
     .temoignage-stars { display: none; }
     .temoignage-header { min-height: 0; }
     .temoignage-identity { gap: 12px; }
+    .temoignages-carousel-nav { align-items: center; }
+    .temoignages-carousel-indication { margin: 0 auto 0 0; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,0.6); }
   </style>
 
   <div class="temoignages-list temoignages-verticaux">
@@ -236,6 +238,7 @@ const timer = setInterval(() =&gt; {
   track.scrollTo({left: atEnd ? 0 : track.scrollLeft + track.clientWidth + gap, behavior: &#x27;smooth&#x27;});
 }, 6000);">
     <div class="temoignages-carousel-nav">
+      <p class="temoignages-carousel-indication">D’autres témoignages à découvrir</p>
       <button type="button" aria-label="Témoignages précédents" onclick="const track = this.closest('.temoignages-carousel').querySelector('.temoignages-paysage'); track.scrollBy({left: -(track.clientWidth + 28), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});">&#8592;</button>
       <button type="button" aria-label="Témoignages suivants" onclick="const track = this.closest('.temoignages-carousel').querySelector('.temoignages-paysage'); track.scrollBy({left: track.clientWidth + 28, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});">&#8594;</button>
     </div>
