@@ -124,6 +124,11 @@
     }
     .temoignage-header > .temoignage-icon, .temoignage-header > .temoignage-icon-group { display: none; }
     .temoignage-header { min-height: 64px; }
+    .temoignages-paysage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .temoignages-paysage .temoignage-media video { aspect-ratio: 16 / 9; }
+    @media (max-width: 600px) {
+      .temoignages-paysage { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 
   <h2 class="temoignages-titre">Ils racontent leur expérience</h2>
@@ -182,6 +187,9 @@
 
     </div>
 
+  </div>
+
+  <div class="temoignages-list temoignages-paysage">
     <!-- Gabriel Segreto -->
     <div class="temoignage-row">
       <div class="temoignage-identity">
@@ -263,6 +271,9 @@
       </div>
 
     </div>
+  </div>
+
+  <div class="temoignages-list">
 
 
     <div class="temoignage-row">
