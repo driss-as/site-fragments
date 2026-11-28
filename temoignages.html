@@ -150,6 +150,10 @@
     @media (max-width: 600px) {
       .applications-carousel .projet-card { flex-basis: 100%; }
     }
+    .applications-carousel .projet-captures,
+    .applications-carousel .temoignage-thumbs:not(.desktop) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: start; }
+    .applications-carousel .projet-captures img,
+    .applications-carousel .temoignage-thumbs:not(.desktop) img { width: 100%; height: auto; aspect-ratio: 9 / 19.5; object-fit: contain; box-sizing: border-box; border-radius: 10px; background: rgba(255,255,255,0.03); }
   </style>
 
   <h2 class="temoignages-titre">Ils racontent leur expérience</h2>
