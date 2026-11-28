@@ -160,6 +160,7 @@
     .temoignage-identity { gap: 12px; }
     .temoignages-carousel-nav { align-items: center; }
     .temoignages-carousel-indication { margin: 0 auto 0 0; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,0.6); }
+    .temoignages-carousel .temoignages-paysage { -webkit-overflow-scrolling: touch; }
   </style>
 
   <div class="temoignages-list temoignages-verticaux">
@@ -219,29 +220,7 @@
 
   </div>
 
-  <section class="temoignages-carousel" aria-label="Témoignages vidéo au format paysage" aria-roledescription="carrousel">
-    <img hidden alt="" aria-hidden="true" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onload="const root = this.parentElement;
-if (root.dataset.autoSwipe) return;
-root.dataset.autoSwipe = &#x27;ready&#x27;;
-const track = root.querySelector(&#x27;.temoignages-paysage, .projets-grid&#x27;);
-let pausedUntil = 0;
-root.addEventListener(&#x27;pointerdown&#x27;, () =&gt; { pausedUntil = Date.now() + 12000; }, {passive: true});
-root.addEventListener(&#x27;keydown&#x27;, () =&gt; { pausedUntil = Date.now() + 12000; });
-const timer = setInterval(() =&gt; {
-  if (!root.isConnected) { clearInterval(timer); return; }
-  if (document.hidden || Date.now() &lt; pausedUntil || root.matches(&#x27;:hover&#x27;) || root.contains(document.activeElement) || window.matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches) return;
-  if (Array.from(root.querySelectorAll(&#x27;video&#x27;)).some(video =&gt; !video.paused &amp;&amp; !video.ended)) return;
-  const rect = track.getBoundingClientRect();
-  if (rect.bottom &lt;= 0 || rect.top &gt;= window.innerHeight) return;
-  const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-  const atEnd = track.scrollLeft &gt;= track.scrollWidth - track.clientWidth - 4;
-  track.scrollTo({left: atEnd ? 0 : track.scrollLeft + track.clientWidth + gap, behavior: &#x27;smooth&#x27;});
-}, 6000);">
-    <div class="temoignages-carousel-nav">
-      <p class="temoignages-carousel-indication">D’autres témoignages à découvrir</p>
-      <button type="button" aria-label="Témoignages précédents" onclick="const track = this.closest('.temoignages-carousel').querySelector('.temoignages-paysage'); track.scrollBy({left: -(track.clientWidth + 28), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});">&#8592;</button>
-      <button type="button" aria-label="Témoignages suivants" onclick="const track = this.closest('.temoignages-carousel').querySelector('.temoignages-paysage'); track.scrollBy({left: track.clientWidth + 28, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});">&#8594;</button>
-    </div>
+  <section class="temoignages-carousel" aria-label="Témoignages vidéo au format paysage">
     <div class="temoignages-list temoignages-paysage" tabindex="0" aria-label="Faites défiler pour découvrir les quatre témoignages">
 
     <!-- Gabriel Segreto -->
