@@ -7,7 +7,7 @@ Landing page complète destinée à être injectée dans une page GoHighLevel / 
 Copier-coller ce bloc dans un élément **Custom Code** de la page CRM :
 
 ```html
-<div id="studioia-landing-root"></div>
+<div id="studioia-landing-root" style="display:block;width:100%;min-height:100vh;background:#09070d;color:#faf7ff"></div>
 <script>
 (async function () {
   const pageUrl = "https://cdn.jsdelivr.net/gh/driss-as/site-fragments@main/studio-ia-v6/index.html";
