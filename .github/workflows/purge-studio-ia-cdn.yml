@@ -1,0 +1,21 @@
+name: Purge Studio IA CDN cache
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - studio-ia-v6/index.html
+      - .github/workflows/purge-studio-ia-cdn.yml
+
+permissions:
+  contents: read
+
+jobs:
+  purge-jsdelivr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purge the stable Studio IA page URL
+        run: >-
+          curl --fail --silent --show-error --retry 3 --retry-all-errors
+          "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/studio-ia-v6/index.html"
